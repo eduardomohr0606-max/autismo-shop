@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autismo Shop - Loja Online</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a2e 50%, #16213e 100%);
+            color: #fff;
+            min-height: 100vh;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #7f39fb 0%, #c71585 50%, #ff1493 100%);
+            padding: 30px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #ff1493;
+            box-shadow: 0 10px 30px rgba(255, 20, 147, 0.4);
+            animation: slideDown 0.6s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .logo h1 {
+            color: #fff;
+            font-size: 2.2em;
+            text-shadow: 0 0 20px rgba(255, 20, 147, 0.8);
+            letter-spacing: 2px;
+            animation: glow 2s ease-in-out infinite;
+        }
+        
+        @keyframes glow {
+            0%, 100% {
+                text-shadow: 0 0 20px rgba(255, 20, 147, 0.8);
+            }
+            50% {
+                text-shadow: 0 0 40px rgba(255, 20, 147, 1);
+            }
+        }
+        
+        .header-right {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #7f39fb 0%, #c71585 100%);
+            color: white;
+            border: 2px solid #ff1493;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.4s;
+            box-shadow: 0 5px 15px rgba(255, 20, 147, 0.4);
+        }
+        
+        .btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(255, 20, 147, 0.7);
+            border-color: #fff;
+        }
+        
+        .btn:active {
+            transform: scale(0.95);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 20, 147, 0.2);
+            border: 2px solid #ff1493;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 20, 147, 0.4);
+        }
+        
+        nav {
+            background: linear-gradient(90deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 2px solid #ff1493;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        nav button {
+            background: none;
+            border: 2px solid #7f39fb;
+            color: #fff;
+            margin: 0;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 1em;
+        }
+        
+        nav button:hover {
+            background: linear-gradient(135deg, #7f39fb 0%, #c71585 100%);
+            border-color: #ff1493;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 20, 147, 0.4);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+        
+        section {
+            display: none;
+            animation: fadeIn 0.6s;
+        }
+        
+        section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { 
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        section h2 {
+            font-size: 2.5em;
+            background: linear-gradient(135deg, #7f39fb 0%, #c71585 50%, #ff1493 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(255, 20, 147, 0.3);
+        }
+        
+        .grid-produtos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .produto {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border: 2px solid #7f39fb;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .produto::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 20, 147, 0.3), transparent);
+            transition: 0.5s;
+        }
+        
+        .produto:hover::before {
+            left: 100%;
+        }
+        
+        .produto:hover {
+            transform: translateY(-10px) scale(1.05);
+            border-color: #ff1493;
+            box-shadow: 0 10px 30px rgba(255, 20, 147, 0.5);
+        }
+        
+        .produto img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            transition: 0.3s;
+        }
+        
+        .produto:hover img {
+            filter: brightness(1.2) saturate(1.3);
+        }
+        
+        .produto h3 {
+            color: #ff1493;
+            margin-bottom: 8px;
+            font-size: 1.3em;
+        }
+        
+        .preco {
+            color: #7f39fb;
+            font-size: 1.8em;
+            font-weight: bold;
+            margin: 15px 0;
+            text-shadow: 0 0 10px rgba(127, 57, 251, 0.5);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #ff1493;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            background-color: rgba(255, 20, 147, 0.1);
+            border: 2px solid #7f39fb;
+            color: white;
+            border-radius: 10px;
+            font-family: Arial, sans-serif;
+            transition: 0.3s;
+        }
+        
+        input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #ff1493;
+            box-shadow: 0 0 15px rgba(255, 20, 147, 0.4);
+            background-color: rgba(255, 20, 147, 0.2);
+        }
+        
+        .form-container {
+            max-width: 600px;
+            margin: 50px auto;
+            background: linear-gradient(135deg, rgba(127, 57, 251, 0.1) 0%, rgba(199, 21, 133, 0.1) 100%);
+            padding: 40px;
+            border-radius: 15px;
+            border: 2px solid #7f39fb;
+            box-shadow: 0 10px 40px rgba(255, 20, 147, 0.3);
+        }
+        
+        .carrinho-item {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 2px solid #7f39fb;
+            transition: 0.3s;
+        }
+        
+        .carrinho-item:hover {
+            border-color: #ff1493;
+            box-shadow: 0 5px 20px rgba(255, 20, 147, 0.3);
+        }
+        
+        .carrinho-item img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-right: 20px;
+        }
+        
+        .carrinho-info {
+            flex: 1;
+        }
+        
+        .carrinho-info h3 {
+            color: #ff1493;
+            margin-bottom: 5px;
+        }
+        
+        .total {
+            font-size: 2em;
+            font-weight: bold;
+            color: #7f39fb;
+            margin-top: 30px;
+            text-align: right;
+            text-shadow: 0 0 15px rgba(127, 57, 251, 0.5);
+        }
+        
+        .confirmacao {
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.1) 0%, rgba(76, 175, 80, 0.2) 100%);
+            border: 3px solid #4caf50;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+            box-shadow: 0 10px 40px rgba(76, 175, 80, 0.3);
+            animation: slideUp 0.6s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .confirmacao h2 {
+            color: #4caf50;
+        }
+        
+        .pix-info {
+            background: linear-gradient(135deg, rgba(127, 57, 251, 0.2) 0%, rgba(199, 21, 133, 0.2) 100%);
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 25px;
+            border: 2px solid #ff1493;
+            text-align: center;
+        }
+        
+        #qrcode {
+            margin: 20px auto;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+        }
+        
+        .usuario-info {
+            background: linear-gradient(135deg, #7f39fb 0%, #c71585 100%);
+            padding: 12px 20px;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(255, 20, 147, 0.4);
+        }
+        
+        .erro {
+            background-color: rgba(139, 0, 0, 0.3);
+            border: 2px solid #ff0000;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            color: #ff6b6b;
+        }
+        
+        .sucesso {
+            background-color: rgba(76, 175, 80, 0.3);
+            border: 2px solid #4caf50;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            color: #4caf50;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #7f39fb 0%, #c71585 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            margin: 5px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(255, 20, 147, 0.4);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-top: 2px solid #ff1493;
+            margin-top: 50px;
+        }
+        
+        .highlight {
+            color: #ff1493;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(255, 20, 147, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <h1>🌈 AUTISMO SHOP 🌈</h1>
+        </div>
+        <div class="header-right">
+            <button class="btn btn-secondary" onclick="verCarrinho()">
+                🛒 Carrinho (<span id="qtd-carrinho">0</span>)
+            </button>
+            <div id="user-area"></div>
+        </div>
+    </header>
+    
+    <nav>
+        <button onclick="mostrarSecao('inicio')">🏠 Início</button>
+        <button onclick="mostrarSecao('produtos')">🛍️ Produtos</button>
+        <button onclick="mostrarSecao('localizacao')">📍 Localização</button>
+        <button onclick="mostrarSecao('sobre')">ℹ️ Sobre</button>
+        <button onclick="mostrarSecao('contato')">📞 Contato</button>
+    </nav>
+    
+    <div class="container">
+        <!-- INÍCIO -->
+        <section id="inicio" class="active">
+            <h2>🎉 Bem-vindo ao Autismo Shop! 🎉</h2>
+            <p style="font-size: 1.2em; margin: 20px 0; line-height: 1.8;">
+                Somos muito mais que uma loja - somos um movimento pela inclusão, diversidade e respeito. 
+                Nossa missão é criar um espaço acolhedor e free-judgment onde todos os corpos, sexualidades e 
+                desejos são celebrados e valorizados.
+            </p>
+            
+            <div style="background: rgba(127, 57, 251, 0.1); padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 5px solid #ff1493;">
+                <h3 style="color: #ff1493; margin-bottom: 15px;">💜 Por que Autismo Shop?</h3>
+                <p style="margin: 10px 0; line-height: 1.8;">
+                    Acreditamos na neurodiversidade e que pessoas neurodivergentes merecem espaços seguros e inclusivos. 
+                    Aqui você encontra produtos de qualidade para explorar sua sensualidade e bem-estar, tudo com 
+                    discretão, respeito e muito amor.
+                </p>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 30px;">
+                <div style="background: linear-gradient(135deg, rgba(127, 57, 251, 0.2) 0%, rgba(199, 21, 133, 0.2) 100%); padding: 20px; border-radius: 10px; border: 2px solid #7f39fb;">
+                    <h3 style="color: #ff1493; margin-bottom: 10px;">✨ 100% Discreto</h3>
+                    <p>Embalagem sigilosa e segura. Sua privacidade é nossa prioridade número 1!</p>
+                </div>
+                <div style="background: linear-gradient(135deg, rgba(127, 57, 251, 0.2) 0%, rgba(199, 21, 133, 0.2) 100%); padding: 20px; border-radius: 10px; border: 2px solid #7f39fb;">
+                    <h3 style="color: #ff1493; margin-bottom: 10px;">🚀 Envio Rápido</h3>
+                    <p>Pedidos processados em até 24h. Chegando fresquinho na sua casa!</p>
+                </div>
+                <div style="background: linear-gradient(135deg, rgba(127, 57, 251, 0.2) 0%, rgba(199, 21, 133, 0.2) 100%); padding: 20px; border-radius: 10px; border: 2px solid #7f39fb;">
+                    <h3 style="color: #ff1493; margin-bottom: 10px;">💚 100% Seguro</h3>
+                    <p>Materiais de alta qualidade e certificados. Sua saúde é importante pra gente!</p>
+                </div>
+                <div style="background: linear-gradient(135deg, rgba(127, 57, 251, 0.2) 0%, rgba(199, 21, 133, 0.2) 100%); padding: 20px; border-radius: 10px; border: 2px solid #7f39fb;">
+                    <h3 style="color: #ff1493; margin-bottom: 10px;">🤝 Atendimento TOP</h3>
+                    <p>Equipe sensível e preparada. Dúvidas? Estamos aqui pra ajudar!</p>
+                </div>
+                <div style="background: linear-gradient(135deg, rgba(127, 57, 251, 0.2) 0%, rgba(199, 21, 133, 0.2) 100%); padding: 20px; border-radius: 10px; border: 2px solid #7f39fb;">
+                    <h3 style="color: #ff1493; margin-bottom: 10px;">💳 PIX Seguro</h3>
+                    <p>QR Code com criptografia. Transações rápidas e 100% protegidas!</p>
+                </div>
+                <div style="background: linear-gradient(135deg, rgba(127, 57, 251, 0.2) 0%, rgba(199, 21, 133, 0.2) 100%); padding: 20px; border-radius: 10px; border: 2px solid #7f39fb;">
+                    <h3 style="color: #ff1493; margin-bottom: 10px;">🎁 Garantia</h3>
+                    <p>Se não gostar, trocamos ou devolvemos 100% do seu dinheiro!</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- PRODUTOS -->
+        <section id="produtos">
+            <h2>🛍️ Nossa Coleção Exclusiva</h2>
+            <div class="grid-produtos" id="lista-produtos"></div>
+        </section>
+        
+        <!-- LOCALIZAÇÃO -->
+        <section id="localizacao">
+            <h2>📍 Onde Você Está?</h2>
+            <div class="form-container">
+                <p style="margin-bottom: 20px; font-size: 1.1em;">Nos diga sua localização para calcular o melhor tipo de entrega para você! 🚀</p>
+                <div class="form-group">
+                    <label>🏙️ Cidade:</label>
+                    <input type="text" id="cidade" placeholder="Ex: São Paulo">
+                </div>
+                <div class="form-group">
+                    <label>🏘️ Bairro:</label>
+                    <input type="text" id="bairro" placeholder="Ex: Vila Mariana">
+                </div>
+                <div class="form-group">
+                    <label>📮 CEP (opcional):</label>
+                    <input type="text" id="cep" placeholder="Ex: 01310-100">
+                </div>
+                <button class="btn" onclick="salvarLocalizacao()" style="width: 100%;">✓ Salvar Minha Localização</button>
+                <div id="localizacao-salva"></div>
+            </div>
+        </section>
+        
+        <!-- SOBRE -->
+        <section id="sobre">
+            <h2>💜 Conheça Nossa História</h2>
+            
+            <div style="background: linear-gradient(135deg, rgba(127, 57, 251, 0.1) 0%, rgba(199, 21, 133, 0.1) 100%); padding: 30px; border-radius: 15px; border-left: 5px solid #ff1493; margin-bottom: 30px; line-height: 1.9;">
+                <p style="margin-bottom: 15px;">
+                    O <span class="highlight">Autismo Shop</span> nasceu de um sonho: criar um espaço seguro e com ZERO julgamentos 
+                    onde pessoas neurodivergentes possam explorar sua sexualidade e bem-estar sem culpa, sem medo e com 
+                    muito respeito. Sabemos que o mundo não é sempre acessível para nós, e queremos mudar isso.
+                </p>
+                <p style="margin-bottom: 15px;">
+                    Cada produto que oferecemos é cuidadosamente selecionado não só pela qualidade, mas também pela 
+                    segurança, inclusividade e respeito. Trabalhamos com fornecedores éticos que compartilham dos nossos valores.
+                </p>
+                <p>
+                    Você não é só um cliente aqui - você faz parte de uma <span class="highlight">comunidade</span> de pessoas 
+                    incríveis que se entendem, se apoiam e se celebram. Bem-vindo/a ao Autismo Shop! 🌈
+                </p>
+            </div>
+            
+            <h3 style="color: #ff1493; font-size: 1.5em; margin: 30px 0 20px 0;">✨ Nossos Valores</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+                <div style="background: linear-gradient(135deg, rgba(76, 175, 80, 0.2) 0%, rgba(102, 187, 106, 0.2) 100%); padding: 20px; border-radius: 10px; border: 2px solid #4caf50;">
+                    <h4 style="color: #4caf50; font-size: 1.2em;">🌍 INCLUSÃO</h4>
+                    <p>Todas as pessoas merecem espaços seguros e acolhedores, independente de quem são ou como funcionam.</p>
+                </div>
+                <div style="background: linear-gradient(135deg, rgba(76, 175, 80, 0.2) 0%, rgba(102, 187, 106, 0.2) 100%); padding: 20px; border-radius: 10px; border: 2px solid #4caf50;">
+                    <h4 style="color: #4caf50; font-size: 1.2em;">🤐 DISCRIÇÃO</h4>
+                    <p>Sua privacidade é sagrada. Jamais compartilharemos seus dados com ninguém, NUNCA.</p>
+                </div>
+                <div style="background: linear-gradient(135deg, rgba(76, 175, 80, 0.2) 0%, rgba(102, 187, 106, 0.2) 100%); padding: 20px; border-radius: 10px; border: 2px solid #4caf50;">
+                    <h4 style="color: #4caf50; font-size: 1.2em;">❤️ RESPEITO</h4>
+                    <p>Respeitamos corpos, desejos, sexualidades e identidades. Sem julgamentos, sem exceções.</p>
+                </div>
+                <div style="background: linear-gradient(135deg, rgba(76, 175, 80, 0.2) 0%, rgba(102, 187, 106, 0.2) 100%); padding: 20px; border-radius: 10px; border: 2px solid #4caf50;">
+                    <h4 style="color: #4caf50; font-size: 1.2em;">🔒 SEGURANÇA</h4>
+                    <p>Todos os produtos são testados e certificados. Sua saúde vem em primeiro lugar.</p>
+                </div>
+                <div style="background: linear-gradient(135deg, rgba(76, 175, 80, 0.2) 0%, rgba(102, 187, 106, 0.2) 100%); padding: 20px; border-radius: 10px; border: 2px solid #4caf50;">
+                    <h4 style="color: #4caf50; font-size: 1.2em;">🌱 SUSTENTABILIDADE</h4>
+                    <p>Embalagens ecológicas e parceiros éticos. Cuidamos do planeta também!</p>
+                </div>
+                <div style="background: linear-gradient(135deg, rgba(76, 175, 80, 0.2) 0%, rgba(102, 187, 106, 0.2) 100%); padding: 20px; border-radius: 10px; border: 2px solid #4caf50;">
+                    <h4 style="color: #4caf50; font-size: 1.2em;">💚 COMUNIDADE</h4>
+                    <p>Somos mais fortes juntos! Sua voz importa e queremos ouvir suas histórias.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- CONTATO -->
+        <section id="contato">
+            <h2>📞 Fale Conosco</h2>
+            <div class="form-container" style="text-align: center;">
+                <div class="form-group">
+                    <label>📧 Email:</label>
+                    <p style="font-size: 1.1em; color: #7f39fb;">contato@autismoshop.com</p>
+                </div>
+                <div class="form-group">
+                    <label>📱 WhatsApp:</label>
+                    <p style="font-size: 1.1em; color: #4caf50;"><a href="https://wa.me/5511987654321" target="_blank" style="color: #4caf50; text-decoration: none;">(11) 98765-4321 - Clique aqui! 👈</a></p>
+                </div>
+                <div class="form-group">
+                    <label>🕐 Horário de Atendimento:</label>
+                    <p style="font-size: 1em;">Segunda a Sexta: 10h às 18h</p>
+                    <p style="font-size: 1em;">Sábado: 14h às 18h</p>
+                </div>
+                <div class="form-group">
+                    <label>💜 PIX Direto:</label>
+                    <p style="font-size: 1.1em; color: #ff1493; word-break: break-all;">04056581096</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- LOGIN -->
+        <section id="login">
+            <div class="form-container">
+                <h2 style="margin-bottom: 30px;">🔐 Faça Login</h2>
+                <div id="login-msg"></div>
+                <div class="form-group">
+                    <label>📧 Email:</label>
+                    <input type="email" id="email-login" placeholder="seu@email.com">
+                </div>
+                <div class="form-group">
+                    <label>🔑 Senha:</label>
+                    <input type="password" id="senha-login" placeholder="Sua senha">
+                </div>
+                <button class="btn" onclick="fazerLogin()" style="width: 100%; margin-bottom: 20px;">Entrar</button>
+                <p style="text-align: center;">Não tem conta? <button class="btn btn-secondary" onclick="mostrarSecao('cadastro')">Cadastre-se</button></p>
+            </div>
+        </section>
+        
+        <!-- CADASTRO -->
+        <section id="cadastro">
+            <div class="form-container">
+                <h2 style="margin-bottom: 30px;">✨ Crie Sua Conta</h2>
+                <div id="cadastro-msg"></div>
+                <div class="form-group">
+                    <label>📧 Email:</label>
+                    <input type="email" id="email-cadastro" placeholder="seu@email.com">
+                </div>
+                <div class="form-group">
+                    <label>🔑 Senha:</label>
+                    <input type="password" id="senha-cadastro" placeholder="Crie uma senha forte">
+                </div>
+                <div class="form-group">
+                    <label>🔐 Confirmar Senha:</label>
+                    <input type="password" id="senha-conf" placeholder="Confirme a senha">
+                </div>
+                <button class="btn" onclick="fazerCadastro()" style="width: 100%; margin-bottom: 20px;">Criar Conta</button>
+                <p style="text-align: center;">Já tem conta? <button class="btn btn-secondary" onclick="mostrarSecao('login')">Faça login</button></p>
+            </div>
+        </section>
+        
+        <!-- CARRINHO -->
+        <section id="carrinho">
+            <h2>🛒 Seu Carrinho</h2>
+            <div id="lista-carrinho"></div>
+            <div id="total-container"></div>
+        </section>
+        
+        <!-- PAGAMENTO -->
+        <section id="pagamento">
+            <h2>💜 Finalizar Compra</h2>
+            <div class="form-container">
+                <h3 style="color: #ff1493; margin-bottom: 20px;">📍 Dados de Entrega</h3>
+                <div class="form-group">
+                    <label>Rua e Localização:</label>
+                    <input type="text" id="local-entrega" placeholder="Rua Pedro Álvares, Diadema">
+                </div>
+                <div class="form-group">
+                    <label>Número da Casa:</label>
+                    <input type="text" id="numero-casa" placeholder="Ex: 123">
+                </div>
+                <div class="form-group">
+                    <label>Complemento (opcional):</label>
+                    <input type="text" id="complemento" placeholder="Apto 42, Bloco C, etc">
+                </div>
+                
+                <h3 style="color: #ff1493; margin-top: 40px; margin-bottom: 20px;">💳 Pagamento via PIX</h3>
+                <div class="pix-info">
+                    <p style="font-size: 1.2em; margin-bottom: 10px;"><strong>📱 Seu QR Code PIX:</strong></p>
+                    <div id="qrcode"></div>
+                    <p style="margin-top: 15px; color: #aaa;">Escaneie o código ou copie a chave abaixo</p>
+                    <p style="margin-top: 15px; font-size: 0.95em; word-break: break-all; background: rgba(0, 0, 0, 0.3); padding: 10px; border-radius: 5px;">
+                        <strong>Chave PIX:</strong> 04056581096
+                    </p>
+                    <input type="text" id="ref-pix" placeholder="Cole o identificador da transação PIX aqui" style="margin-top: 15px;">
+                </div>
+                
+                <button class="btn" onclick="confirmarPagamento()" style="margin-top: 30px; width: 100%;">✓ Confirmar Pedido</button>
+            </div>
+        </section>
+        
+        <!-- CONFIRMAÇÃO -->
+        <section id="confirmacao">
+            <div class="confirmacao">
+                <h2>✅ PEDIDO CONFIRMADO! 🎉</h2>
+                <div id="detalhes-pedido"></div>
+                <button class="btn" onclick="voltarInicio()" style="margin-top: 20px;">← Voltar ao Início</button>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <p style="margin-bottom: 10px;">💜 © 2026 Autismo Shop. Todos os direitos reservados.</p>
+        <p>Espaço seguro, inclusivo e 100% sem julgamentos. 🌈</p>
+    </footer>
+    
+    <script>
+        // Banco de dados simulado
+        const usuarios = {
+            'cliente@email.com': 'senha123',
+            'admin@email.com': 'admin123'
+        };
+        
+        const produtos = [
+            { id: 1, nome: 'Lubrificante Premium', descricao: '100ml - À base de água', preco: 29.90, imagem: 'https://via.placeholder.com/280x220/8B008B/ffffff?text=Lubrificante' },
+            { id: 2, nome: 'Vibrador Recarregável', descricao: 'Silicone - 7 velocidades', preco: 89.90, imagem: 'https://via.placeholder.com/280x220/8B008B/ffffff?text=Vibrador' },
+            { id: 3, nome: 'Gel Aquecedor', descricao: '50ml - Efeito quente', preco: 19.90, imagem: 'https://via.placeholder.com/280x220/8B008B/ffffff?text=Aquecedor' },
+            { id: 4, nome: 'Massageador de Próstata', descricao: 'Silicone - Recarregável', preco: 79.90, imagem: 'https://via.placeholder.com/280x220/8B008B/ffffff?text=Massageador' },
+            { id: 5, nome: 'Gel Anestésico', descricao: '15ml - Efeito calmante', preco: 24.90, imagem: 'https://via.placeholder.com/280x220/8B008B/ffffff?text=Anestesico' },
+            { id: 6, nome: 'Kit Casais Premium', descricao: 'Lubrificante + Aquecedor', preco: 39.90, imagem: 'https://via.placeholder.com/280x220/8B008B/ffffff?text=Kit' }
+        ];
+        
+        let usuarioLogado = null;
+        let carrinho = [];
+        
+        function carregarDados() {
+            const dados = localStorage.getItem('loja_dados');
+            if (dados) {
+                const obj = JSON.parse(dados);
+                usuarioLogado = obj.usuarioLogado;
+                carrinho = obj.carrinho || [];
+            }
+            atualizarUI();
+        }
+        
+        function salvarDados() {
+            localStorage.setItem('loja_dados', JSON.stringify({
+                usuarioLogado,
+                carrinho
+            }));
+        }
+        
+        function mostrarSecao(id) {
+            document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+        
+        function carregarProdutos() {
+            const lista = document.getElementById('lista-produtos');
+            lista.innerHTML = produtos.map(p => `
+                <div class="produto">
+                    <img src="${p.imagem}" alt="${p.nome}">
+                    <h3>${p.nome}</h3>
+                    <p style="color: #aaa; margin-bottom: 10px;">${p.descricao}</p>
+                    <div class="preco">R$ ${p.preco.toFixed(2)}</div>
+                    <button class="btn" onclick="adicionarAoCarrinho(${p.id})" style="width: 100%; margin-top: 15px;">➕ Adicionar</button>
+                </div>
+            `).join('');
+        }
+        
+        function adicionarAoCarrinho(id) {
+            const produto = produtos.find(p => p.id === id);
+            const item = carrinho.find(c => c.id === id);
+            
+            if (item) {
+                item.quantidade++;
+            } else {
+                carrinho.push({...produto, quantidade: 1});
+            }
+            
+            salvarDados();
+            atualizarUI();
+            alert(`✨ ${produto.nome} adicionado ao carrinho!`);
+        }
+        
+        function atualizarUI() {
+            document.getElementById('qtd-carrinho').textContent = carrinho.length;
+            
+            const userArea = document.getElementById('user-area');
+            if (usuarioLogado) {
+                userArea.innerHTML = `
+                    <div class="usuario-info">
+                        👤 ${usuarioLogado}
+                        <button class="btn btn-secondary" onclick="fazerLogout()" style="margin-left: 10px; padding: 6px 12px;">Sair</button>
+                    </div>
+                `;
+            } else {
+                userArea.innerHTML = `<button class="btn" onclick="mostrarSecao('login')">🔐 Login</button>`;
+            }
+        }
+        
+        function fazerLogin() {
+            const email = document.getElementById('email-login').value;
+            const senha = document.getElementById('senha-login').value;
+            
+            if (email in usuarios && usuarios[email] === senha) {
+                usuarioLogado = email;
+                salvarDados();
+                atualizarUI();
+                document.getElementById('login-msg').innerHTML = '<div class="sucesso">✓ Login realizado com sucesso!</div>';
+                setTimeout(() => mostrarSecao('inicio'), 1500);
+            } else {
+                document.getElementById('login-msg').innerHTML = '<div class="erro">✗ Email ou senha incorretos!</div>';
+            }
+        }
+        
+        function fazerCadastro() {
+            const email = document.getElementById('email-cadastro').value;
+            const senha = document.getElementById('senha-cadastro').value;
+            const senhaConf = document.getElementById('senha-conf').value;
+            
+            if (!email || !senha || !senhaConf) {
+                document.getElementById('cadastro-msg').innerHTML = '<div class="erro">✗ Preencha todos os campos!</div>';
+                return;
+            }
+            
+            if (email in usuarios) {
+                document.getElementById('cadastro-msg').innerHTML = '<div class="erro">✗ Email já cadastrado!</div>';
+                return;
+            }
+            
+            if (senha !== senhaConf) {
+                document.getElementById('cadastro-msg').innerHTML = '<div class="erro">✗ Senhas não coincidem!</div>';
+                return;
+            }
+            
+            if (senha.length < 6) {
+                document.getElementById('cadastro-msg').innerHTML = '<div class="erro">✗ Senha deve ter no mínimo 6 caracteres!</div>';
+                return;
+            }
+            
+            usuarios[email] = senha;
+            usuarioLogado = email;
+            salvarDados();
+            atualizarUI();
+            document.getElementById('cadastro-msg').innerHTML = '<div class="sucesso">✓ Cadastro realizado com sucesso!</div>';
+            setTimeout(() => mostrarSecao('inicio'), 1500);
+        }
+        
+        function fazerLogout() {
+            usuarioLogado = null;
+            salvarDados();
+            atualizarUI();
+            mostrarSecao('inicio');
+        }
+        
+        function salvarLocalizacao() {
+            const cidade = document.getElementById('cidade').value;
+            const bairro = document.getElementById('bairro').value;
+            const cep = document.getElementById('cep').value;
+            
+            if (!cidade || !bairro) {
+                alert('Preencha Cidade e Bairro!');
+                return;
+            }
+            
+            const local = `${bairro}, ${cidade} ${cep ? '- ' + cep : ''}`;
+            localStorage.setItem('localizacao_usuario', local);
+            document.getElementById('localizacao-salva').innerHTML = `
+                <div class="sucesso" style="margin-top: 20px;">
+                    ✓ Localização salva: <strong>${local}</strong>
+                </div>
+            `;
+        }
+        
+        function verCarrinho() {
+            if (!usuarioLogado) {
+                alert('Faça login primeiro!');
+                mostrarSecao('login');
+                return;
+            }
+            mostrarSecao('carrinho');
+            atualizarCarrinho();
+        }
+        
+        function atualizarCarrinho() {
+            const lista = document.getElementById('lista-carrinho');
+            
+            if (carrinho.length === 0) {
+                lista.innerHTML = '<p style="font-size: 1.2em; text-align: center; color: #aaa;">Seu carrinho está vazio! 🛒</p>';
+                document.getElementById('total-container').innerHTML = '';
+                return;
+            }
+            
+            const total = carrinho.reduce((sum, item) => sum + (item.preco * item.quantidade), 0);
+            
+            lista.innerHTML = carrinho.map(item => `
+                <div class="carrinho-item">
+                    <img src="${item.imagem}" alt="${item.nome}">
+                    <div class="carrinho-info">
+                        <h3>${item.nome}</h3>
+                        <p>R$ ${item.preco.toFixed(2)} x${item.quantidade} = <strong>R$ ${(item.preco * item.quantidade).toFixed(2)}</strong></p>
+                    </div>
+                    <div>
+                        <button class="btn btn-secondary" onclick="removerDoCarrinho(${item.id})">🗑️ Remover</button>
+                    </div>
+                </div>
+            `).join('');
+            
+            document.getElementById('total-container').innerHTML = `
+                <div class="total">💜 Total: R$ ${total.toFixed(2)}</div>
+                <button class="btn" onclick="irParaPagamento()" style="width: 100%; margin-top: 25px; padding: 15px;">💜 Ir para Pagamento</button>
+            `;
+        }
+        
+        function removerDoCarrinho(id) {
+            carrinho = carrinho.filter(item => item.id !== id);
+            salvarDados();
+            atualizarUI();
+            atualizarCarrinho();
+        }
+        
+        function irParaPagamento() {
+            mostrarSecao('pagamento');
+            gerarQRCode();
+        }
+        
+        function gerarQRCode() {
+            const total = carrinho.reduce((sum, item) => sum + (item.preco * item.quantidade), 0);
+            const pixData = `00020126360014br.gov.bcb.brcode01051.0.063047702210504056581096520400005303986540${total.toFixed(2).replace('.', '')}5802BR5913AUTISMO SHOP6009SAO PAULO62410503***63041D3D`;
+            
+            document.getElementById('qrcode').innerHTML = '';
+            
+            new QRCode(document.getElementById('qrcode'), {
+                text: `00020126360014br.gov.bcb.brcode01051.0.063047702210504056581096520400005303986540${Math.round(total * 100)}5802BR5913AUTISMO SHOP6009SAO PAULO62410503***63041234`,
+                width: 250,
+                height: 250,
+                colorDark: '#8B008B',
+                colorLight: '#ffffff',
+                correctLevel: QRCode.CorrectLevel.H
+            });
+        }
+        
+        function confirmarPagamento() {
+            const local = document.getElementById('local-entrega').value;
+            const numero = document.getElementById('numero-casa').value;
+            const refPix = document.getElementById('ref-pix').value;
+            
+            if (!local || !numero || !refPix) {
+                alert('Preencha todos os campos!');
+                return;
+            }
+            
+            const total = carrinho.reduce((sum, item) => sum + (item.preco * item.quantidade), 0);
+            const pedido = {
+                id: Date.now(),
+                usuario: usuarioLogado,
+                items: carrinho,
+                total: total.toFixed(2),
+                local: local,
+                numero: numero,
+                complemento: document.getElementById('complemento').value,
+                refPix: refPix,
+                data: new Date().toLocaleString('pt-BR')
+            };
+            
+            carrinho = [];
+            salvarDados();
+            atualizarUI();
+            
+            document.getElementById('detalhes-pedido').innerHTML = `
+                <p style="margin: 10px 0;"><strong>🔖 ID do Pedido:</strong> ${pedido.id}</p>
+                <p style="margin: 10px 0;"><strong>📅 Data:</strong> ${pedido.data}</p>
+                <p style="margin: 10px 0;"><strong>💰 Total:</strong> R$ ${pedido.total}</p>
+                <p style="margin: 10px 0;"><strong>📍 Entrega em:</strong> ${pedido.local}, nº ${pedido.numero}${pedido.complemento ? ', ' + pedido.complemento : ''}</p>
+                <p style="margin: 10px 0;"><strong>📱 Referência PIX:</strong> ${pedido.refPix}</p>
+                <p style="margin-top: 25px; font-size: 1.3em; color: #4caf50;"><strong>✓ Seu pedido foi recebido!</strong></p>
+                <p style="margin-top: 10px;">Confirmaremos o pagamento em breve. Você receberá atualizações por WhatsApp! 📱</p>
+            `;
+            
+            mostrarSecao('confirmacao');
+        }
+        
+        function voltarInicio() {
+            mostrarSecao('inicio');
+        }
+        
+        window.addEventListener('load', () => {
+            carregarDados();
+            carregarProdutos();
+        });
+    </script>
+</body>
+</html>
